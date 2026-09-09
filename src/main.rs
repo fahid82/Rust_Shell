@@ -1,4 +1,5 @@
-use rust_shell::{run, utilities::exit};
+use rust_shell::run;
+use std::process::exit;
 
 fn main() {
     match run() {

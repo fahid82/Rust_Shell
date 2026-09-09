@@ -21,7 +21,7 @@ pub fn run() -> Result<()> {
         let command = get_command().context("Getting command")?;
 
         match command {
-            Command::Echo(command) => echo(command),
+            Command::Echo(args) => echo(args),
             Command::Exit => break,
             Command::NotFound(command) => print_error(CustomError::CommandNotFound(command)),
         }

@@ -2,7 +2,7 @@ use crate::commands::Command;
 use anyhow::{Context, Result};
 use std::fmt::Display;
 use std::io::{self, Write, stdin};
-use std::process;
+pub use std::process::exit;
 
 pub fn get_user_input() -> Result<String> {
     let mut user_input: String = String::new();
@@ -23,19 +23,9 @@ pub fn print_prompt() {
 
 pub fn get_command() -> Result<Command> {
     let user_input = get_user_input()?;
-    let command_and_args = parse_input(user_input);
-    let command = Command::from(command_and_args);
+    let mut parts = user_input.split_whitespace();
+    let command_input = parts.next().unwrap_or("").to_owned();
+    let args = parts.map(ToOwned::to_owned).collect::<Vec<String>>();
+    let command = Command::from((command_input, args));
     Ok(command)
-}
-
-pub fn exit(code: i32) {
-    process::exit(code);
-}
-
-pub fn parse_input(input: String) -> (String, String) {
-    let mut parts = input.split_whitespace();
-    let command = parts.next().unwrap_or("").to_owned();
-
-    let args = parts.collect::<String>();
-    (command, args)
 }

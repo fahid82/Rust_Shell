@@ -1,5 +1,4 @@
-//use crate::utilities::parse_input;
-
-pub fn echo(args: String) {
-    println!("{args}");
+pub fn echo(args: Vec<String>) {
+    let message = args.join(" ");
+    println!("{message}");
 }
