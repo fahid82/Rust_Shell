@@ -1,6 +1,4 @@
 use crate::builtin_commands::BuiltinCommand;
-#[allow(unused_imports)]
-use crate::builtin_commands::echo::echo;
 use anyhow::{Context, Result, bail};
 use std::env::{self, split_paths};
 use std::fmt::Display;
@@ -44,5 +42,5 @@ pub fn get_path() -> Result<Vec<PathBuf>> {
         }
     });
 
-    split_paths.collect() 
+    split_paths.collect()
 }

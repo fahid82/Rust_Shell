@@ -1,10 +1,6 @@
 mod builtin_commands;
 mod errors;
 pub mod utilities;
-
-#[allow(unused_imports)]
-use std::io::{self, Write};
-
 use anyhow::{Context, Result};
 
 use crate::{
